@@ -1,0 +1,734 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[UTF8]{ctex} % 使用ctex包，自动处理中文
+\usepackage[ruled,vlined]{algorithm2e}
+\geometry{a4paper, margin=2cm}
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \begin{center}
+% 顶部校徽区域
+\begin{center}
+    \includegraphics[width=0.8\textwidth]{图片1.png}\\[0.5cm]
+    \includegraphics[width=0.3\textwidth]{图片2.png}\\[1cm]
+\end{center}
+        
+        % 标题：黑体小初居中加粗
+        \vspace*{1cm}
+        
+        {\fontsize{36}{43}\bfseries\heiti 期末报告}\\[2cm]
+        
+% 表格内容：黑体四号
+\begin{minipage}{0.8\textwidth}
+    \fontsize{14}{17}\heiti
+    \centering % 使整个表格居中
+    \renewcommand{\arraystretch}{1.5} % 增加行高
+    \begin{tabular}{p{0.25\textwidth}p{0.65\textwidth}}
+        \makebox[0.25\textwidth][l]{课程名称：} & 
+        \makebox[7cm][c]{\underline{\makebox[6.8cm][c]{优化基本理论与方法}}} \\[0.8cm]
+        
+        \makebox[0.25\textwidth][l]{学生姓名：} & 
+        \makebox[7cm][c]{\underline{\makebox[6.8cm][c]{杨亿酬}}} \\[0.8cm]
+        
+        \makebox[0.25\textwidth][l]{学\ \ \ \ \ \ \ \ 号：} & 
+        \makebox[7cm][c]{\underline{\makebox[6.8cm][c]{\textrm{3230105697}}}} \\[0.8cm]
+        
+        \makebox[0.25\textwidth][l]{专\ \ \ \ \ \ \ \ 业：} & 
+        \makebox[7cm][c]{\underline{\makebox[6.8cm][c]{人工智能（图灵班）}}} \\[0.8cm]
+        
+        \makebox[0.25\textwidth][l]{电子邮箱：} & 
+        \makebox[7cm][c]{\underline{\makebox[6.8cm][c]{\textrm{3230105697@zju.edu.cn}}}} \\
+    \end{tabular}
+\end{minipage}
+        
+        \vfill
+    \end{center}
+    \newpage
+}
+
+\begin{document}
+
+% 在 \makecover 之后，正文之前添加
+
+\makecover
+
+% 目录页
+\newpage
+\thispagestyle{empty} % 目录页不显示页码
+
+% 标题：黑体四号加粗居中
+\begin{center}
+    {\fontsize{14}{17}\bfseries\heiti 目\quad 录}\\[1.5cm]
+\end{center}
+
+% 设置目录格式
+\setlength{\parindent}{0pt} % 取消首行缩进
+
+\begin{minipage}{\textwidth}
+    \fontsize{12}{16}\heiti
+    
+    % 使用右对齐列，并设置最小宽度
+    \begin{tabular}{@{}p{0.8\textwidth}@{}>{\raggedleft\arraybackslash}p{0.1\textwidth}@{}}
+        \textbf{1.\quad 概述}\dotfill & \textbf{1} \\[0.3cm]
+        \qquad 1.1.\quad 问题背景\dotfill & 1 \\[0.2cm]
+        \qquad 1.2.\quad 论文贡献\dotfill & 2 \\[0.2cm]
+        \qquad 1.3.\quad 论文章节组织\dotfill & 2 \\[0.4cm]
+        
+        \textbf{2.\quad 相关工作}\dotfill & \textbf{3} \\[0.4cm]
+        \qquad 2.1.\quad Muon\dotfill & 3 \\[0.2cm]
+        \qquad 2.2.\quad Hessian阵的低秩、近似块对角结构\dotfill & 3 \\[0.2cm]
+        \qquad 2.3.\quad 优化器\dotfill & 3 \\[0.4cm]
+        
+        \textbf{3.\quad 论文方法}\dotfill & \textbf{4} \\[0.4cm]
+        \qquad 3.1.\quad 准备工作\dotfill & 4 \\[0.2cm]
+        \qquad 3.2.\quad Muon算法原理\dotfill & 5 \\[0.2cm]
+        \qquad 3.3.\quad 非凸情形下的收敛性分析\dotfill & 6 \\[0.2cm]
+        \qquad 3.4.\quad star convex情形下的收敛性分析\dotfill & 12 \\[0.4cm]
+        \textbf{4.\quad 论文实验结果}\dotfill & \textbf{13} \\[0.4cm]
+        \qquad 4.1.\quad 实验1：确定性与随机性条件下各类优化器的收敛速度对比\dotfill & 13 \\[0.2cm]
+        \qquad 4.2.\quad 实验2：非凸无Lipschitz连续条件下Muon与GD的收敛速度对比\dotfill & 14 \\[0.2cm]
+        \qquad 4.3.\quad 实验3：star convex情形下Muon与GD在二次函数上的对比\dotfill & 15 \\[0.4cm]
+        \textbf{5.\quad 论文结论}\dotfill & \textbf{15} \\[0.4cm]
+        
+        \textbf{6.\quad 论文存在的问题}\dotfill & \textbf{15} \\[0.4cm]
+        
+        \textbf{7.\quad 论文改进方向}\dotfill & \textbf{15} \\[0.4cm]
+    \end{tabular}
+\end{minipage}
+
+\vfill
+
+\newpage
+% 从这里开始正文
+\setcounter{page}{1} % 正文从第1页开始
+\pagenumbering{arabic} % 阿拉伯数字页码
+
+% 设置正文整体字体：宋体小四不加粗
+\fontsize{12}{16}\songti\selectfont
+
+% 定义大标题格式：黑体四号加粗（适当间距）
+\newcommand{\sectiontitle}[1]{%
+    \vspace{9pt}%
+    \noindent{\fontsize{14}{17}\bfseries\heiti #1}\par
+    \vspace{7pt}%
+    \fontsize{12}{16}\songti\selectfont
+}
+
+% 定义小标题格式：黑体小四加粗（适当间距）
+\newcommand{\subsectiontitle}[1]{%
+    \vspace{9pt}%
+    \noindent{\fontsize{12}{16}\bfseries\heiti #1}\par
+    \vspace{6pt}%
+    \fontsize{12}{16}\songti\selectfont
+}
+
+\newcommand{\subsubsectiontitle}[1]{%
+    \vspace{3pt}%
+    \noindent{\fontsize{10}{15}\bfseries\heiti #1}\par
+    \vspace{7pt}%
+    \fontsize{12}{16}\songti\selectfont
+}
+% ======================= 正文开始 =======================
+
+\sectiontitle{1.\quad 概述}
+
+\setlength{\parindent}{2em} 大部分优化器（如SGD,Adam）将大语言模型（LLM）中常见的矩阵参数视为平铺一维向量处理，不利于获取矩阵参数的结构信息。Muon优化器有效地利用了神经网络模型训练中矩阵参数的结构信息，提高大模型的训练速度。但目前，对于Muon优化器收敛性的理论分析仍不够全面，因此本文基于不同假设从理论上分析了Muon优化器的收敛性，比较了Muon优化器与GD家族优化器的收敛效率并给出了Muon与GD效果更优的条件。实验证明，Muon可以在低秩的、近似块对角结构的Hessian矩阵上获得有效的性能提升。
+
+\subsectiontitle{1.1.\quad 问题背景}
+
+近年来发展迅速的大模型包含许多矩阵参数，包括神经网络全连接层的权重矩阵和Transformer架构下的Q,K,V（Query,Key,Value）矩阵等。为了有效利用矩阵参数的信息，Muon通过在每次迭代中，沿着矩阵参数梯度的正交化方法更新参数，以此加速训练的收敛速度。Muon的实现算法如下：
+\\
+\begin{algorithm}[H]
+\caption{Muon优化算法}\label{alg:muon}
+\LinesNumbered
+\KwIn{初始参数 $W_0$，学习率序列 $\left\{\eta_t\right\}$，动量系数 $\beta\in[0,1)$，批次大小 $B$}
+\For{$t = 0$ \KwTo $T-1$}{
+    均匀采样 $\left\{\xi_{t,i}\right\}_{i=1}^B$
+
+    计算梯度: $G_t = \frac 1 B\sum_{i=1}^B\nabla f(W_t,\xi_{t,i})$（确定性下 $G_t=\nabla f(W_t)$）
+    
+    更新动量：$M_t = \beta M_{t-1} + (1-\beta) G_t$ if $t>0$, else $M_0=G_0$
+    
+    对 $M_t$ 进行奇异值分解：$M_t = U_t S_t V_t^T$
+    
+    更新参数：$W_{t+1} = W_t - \eta_t U_t V_t^\top$
+    
+
+}
+end for
+\end{algorithm}
+\noindent{} 不引入动量的确定性简化Muon如下：\\
+\begin{algorithm}[H]
+\caption{简化Muon优化算法}\label{alg:muon}
+\LinesNumbered
+\KwIn{初始参数 $W_0$，学习率序列 $\left\{\eta_t\right\}$}
+\For{$t = 0$ \KwTo $T-1$}{
+
+    计算梯度: $G_t = \nabla f(W_t)$
+    
+    对 $M_t$ 进行奇异值分解：$M_t = U_t S_t V_t^T$
+    
+    更新参数：$W_{t+1} = W_t - \eta_t U_t V_t^\top$
+    
+
+}
+end for
+\end{algorithm}
+特别地，GD方法的步长常依赖Lipschitz常数，即Hessian阵的最大奇异值。收敛率$\rho_{GD}\sim \sigma_{max}(H)$，而Muon方法利用Hessian矩阵的均值信息进行优化，收敛率$\rho_{Muon}\sim\frac 1 n\sum_{i=1}^n\lambda_i(H)$,而$\sigma_{max}(H)\gg \frac 1 n\sum_{i=1}^n\lambda_i(H)$,从而GD方法只能使用较小的步长，而Muon方法可以使用更大的步长，加速收敛。\\
+
+\subsectiontitle{1.2.\quad 论文贡献}
+
+本文的主要贡献包括：
+\begin{enumerate}
+    \item 非凸情形：\\
+    （1）Muon优化器在随机性和确定性情形下的收敛性证明；\\
+    （2）与GD方法的详细比较，证明Muon可以在低秩、近似块对角结构的Hessian矩阵上显著获益；\\
+    （3）在无Lipschitz连续条件下的Muon收敛性分析；\\
+    （4）理论推导出Muon效果优于GD的条件；\\
+    （5）通过实验比较Muon与GD验证上述条件。
+    \item star convex情形：\\
+    证明对于低秩、近似块对角结构的Hessian矩阵，Muon的收敛速度快于GD。
+\end{enumerate}
+
+\subsectiontitle{1.3.\quad 论文章节组织}
+
+论文的章节组织结构如下：
+\begin{itemize}
+    \item 第1章介绍问题的背景，本文研究的问题，贡献与结论。
+    \item 第2章介绍Muon优化器，低秩、近似块对角结构的Hessian矩阵和其他结构优化方法的相关工作。
+    \item 第3章给出本文的符号表示，推导需要的假设与定义，并重点阐述了Muon的基本算法与思路。
+    \item 第4章分析了Muon优化器的收敛性并与GD进行理论与实验比较。\\
+    4.1节分析了非凸情形下不同范数Lipschitz连续条件下确定性与随机性Muon的收敛情况并与GD进行理论与实验的对比分析；\\
+    4.2节分析了star convex情形下，简化Muon的收敛性，并同样与GD进行理论与实验的对比分析。
+    \item 第5章给出了本文工作的结论，存在的问题与未来的研究方向。
+    \item 附页A给出了相关引理的证明。
+    \item 附页B给出了非凸情形下相关定理的证明。
+    \item 附页C给出了star convex情形下相关定理的证明。
+    \item 附页D介绍了实验的相关的设定，包括实验设备，实验数据，模型架构，采用的优化器及实验的各项参数设定。
+    \item 附页E介绍了Newton-Schulz方法的Muon。
+\end{itemize}
+
+
+\sectiontitle{2.\quad 相关工作}
+\subsectiontitle{2.1.\quad Muon}
+Muon优化器最初由Jordan et al.[2024]提出，并在各类模型与数据上测试了其优越性。Liu et al.[2025]通过权重衰减和优化参数更新提升了Muon的性能，并证明其在大语言模型上表现优于Adam。Bernstein and Newhouse[2024]给出了Muon表现的解释，证明了Muon的更新方向对应了谱范数约束下的最陡梯度。
+
+其他一些研究也针对Muon的收敛性做出了分析，如Li and Hong[2025]分析了Frobenius范数（以下简称F-范数）Lipschitz连续条件（\textbf{Assumption 3.1})下的收敛性；An et al.[2025]分析了$\Lambda$-范数Lipschitz条件（\textbf{Assumption 4.5}简化Muon算法的收敛性；Kovalev[2025]证明了谱范数Lipschitz连续条件（\textbf{Assumption 3.2}下Muon的收敛性。
+
+本文基于不同假设（\textbf{Assumption 3.1,3.2,4.5}）各自分析了Muon算法的收敛性，并分析了Muon在无Lipschitz连续条件（\textbf{Assumption 4.7}）下的收敛性。与此同时，本文还将Muon与GD方法进行了详细的比较，给出了Muon表现优于GD的条件，通过实验验证了这些条件。
+
+\subsectiontitle{2.2.\quad Hessian阵的低秩、近似块对角结构}
+神经网络训练过程中的Hessian矩阵具有如下性质：
+\begin{itemize}
+    \item 性质1：块对角结构，每块对应一个神经元。\\
+    Zhang et al.[2024]在小规模Transformer下数值验证了这一特性，Dong et al.[2025]给出了神经网络训练中这一性质的解释。
+    \item 性质2：低秩
+\end{itemize}
+\[
+\text{effective\ rank} = \frac{\|H\|_*}{\|H\|_{\text{op}}} \ll \text{dim}(H)
+\]
+
+\subsectiontitle{2.3.\quad 优化器}
+\begin{itemize}
+    \item SGD,Adam,AdamW将矩阵参数视作平铺向量
+    \item Adafactor,LAMB,Adam-mini利用矩阵/层结构减少存储参数的内存开销
+    \item KFAC,TNT通过近似Fisher矩阵实现梯度方法
+    \item Shampoo将矩阵参数视作AdaGrad中全矩阵预处理器的近似
+    \item SOAP结合了Adam和Shampoo
+    \item Galore利用低秩特性节省内存开销
+    \item COSMOS结合了SOAP和Muon
+    \item ASGO(One-Sided Shampoo)在Shampoo中只采用单边预处理器\\ASGO被证明有优于Shampoo的收敛率
+    
+\end{itemize}
+
+\sectiontitle{3.\quad 论文方法}
+\subsectiontitle{3.1.\quad 准备工作}
+\noindent{}奇异值：对矩阵$A\in\mathbb{R}^{m\times n},A$有奇异值分解$A=U\Sigma V^\top$,其中$U,V$是正交矩阵$UU^\top=U^\top U=I,\Sigma=diag(\sigma_1,...,\sigma_r),$奇异值$\sigma_1\ge...\ge\sigma_r\ge0,r=min(m,n).$  \\
+本文使用的矩阵范数包括：
+\begin{itemize}
+    \item 核范数（nuclear norm）:$\|A\|_*=tr(\Sigma)=\sum_{i=1}^r\sigma_i$
+    \item 谱范数（spectral norm）:$\|A\|_{op}=\sigma_1$\\
+    若$f(x)=Ax$,则$f$有Lipschitz常数$\sigma_1$.
+    \item F-范数（Frobenius norm）:$\|A\|_F=\sqrt{\sum_{i=1}^r\sigma_i^2}$
+    \item $\Lambda$-范数：$\|A\|_{\Lambda}=\sqrt{tr(A\Lambda A^\top)}$,其中$\Lambda\in\mathbb{R}^{n\times n}$是实对称矩阵.
+\end{itemize}
+矩阵的向量：
+$$
+A=\begin{pmatrix}
+    a_1\\...\\a_m
+\end{pmatrix},vec(A)=(a_1\ ...\ a_m)^\top\in\mathbb{R}^{mn}
+$$
+矩阵的张量积：$A\in\mathbb{R}^{m\times n},B\in\mathbb{R}^{m'\times n'},A\otimes B\in\mathbb{R}^{mm'\times nn'}$\\
+三阶张量的谱范数：$$H\in\mathbb{R}^{d_1\times d_2\times d_3},\|H\|_{op}=\max_{\|u\|_2=\|v\|_2=\|w\|_2=1}\sum_{i=1}^{d_1}\sum_{j=1}^{d_2}\sum_{k=1}^{d_3}H_{ijk}u_iv_jw_k$$
+$$u\in\mathbb{R}^{d_1},v\in\mathbb{R}^{d_2},w\in\mathbb{R}^{d_3}.$$
+随机性优化问题：
+\begin{equation}\label{1}
+    min_{W\in\mathbb{R}^{m\times n}}f(W)=\mathbb{E}_{\xi}[f(W;\xi)].
+\end{equation}
+定义$f^*=inf_Wf(W),r=min(m,n),f_v(w)=f(W),w=vec(W)$，假设函数$f$有下界，即$f^*>-\infty$.\\
+考虑以下连续性假设：\\
+\textbf{Assumption 3.1}（F-范数Lipschitz连续）.函数$f:\mathbb{R}^{m\times n}\rightarrow\mathbb{R}$是$L$ F-范数Lipschitz连续的，如果对于$\forall W,W'\in\mathbb{R}^{m\times n}$
+\begin{equation}\label{2}
+    \|\nabla f(W)-\nabla f(W')\|_F\le L\|W-W'\|_F.
+\end{equation}
+\textbf{Assumption 3.2}（谱范数Lipschitz连续）.函数$f:\mathbb{R}^{m\times n}\rightarrow\mathbb{R}$是$L_*$ 谱范数Lipschitz连续的，如果对于$\forall W,W'\in\mathbb{R}^{m\times n}$
+\begin{equation}\label{3}
+    \|\nabla f(W)-\nabla f(W')\|_*\le L_*\|W-W'\|_{op}.
+\end{equation}
+\textbf{Assumption 3.3}（有界方差）.$\nabla f(W;\xi)$是$\nabla f(W)$的无偏估计，且有方差上界，即满足：
+\begin{equation}
+    \mathbb{E}[\nabla f(W;\xi)]=\nabla f(W)
+\end{equation}
+\begin{equation}
+    \mathbb{E}[\|\nabla f(W;\xi)-\nabla f(W)\|_F^2]\le\sigma^2
+\end{equation}
+定义如下的优化目标：\\
+\textbf{Definition 3.4.} $\widehat{W}$是$f$的$\epsilon-Frobenius$驻点，如果$\|\nabla f(\widehat{W})\|_F\le \epsilon$.\\
+\textbf{Definition 3.5.} $\widehat{W}$是$f$的$\epsilon-nuclear$驻点，如果$\|\nabla f(\widehat{W})\|_*\le \epsilon$.\\
+命题：若$r(A)=r$，则$\|A\|_F\le\|A\|_*\le\sqrt{r}\|A\|_F$
+
+证：$\|A\|_F\le\|A\|_*\iff\sqrt{(\sum_{i=1}^r\sigma_i)^2}\le\sqrt{\sum_{i=1}^r\sigma_i^2}$,由$\sigma_i\ge0$与二项式定理显然成立.\\
+由Cauchy-Schwarz不等式：$(\sum_{i=1}^rx_i\cdot 1)^2\le{(\sum_{i=1}^rx_i^2)(\sum_{i=1}^r 1^2)}\Rightarrow(\sum_{i=1}^rx_i)^2\le r\sum_{i=1}^rx_i^2 $\\
+令$\sigma_i=x_i$，两边开平方，有$\|A\|_*\le\sqrt{r}\|A\|_F.$\\
+证毕.\\
+\textbf{Proposition 3.6.} 若$\widehat{W}$是$f$的$\epsilon-nuclear$驻点，则$\widehat{W}$是$f$的$\epsilon-Frobenius$驻点；若$\widehat{W}$是$f$的$\epsilon-Frobenius$驻点，$\widehat{W}$也是$f$的$\sqrt{r}\epsilon-nuclear$驻点（核范数的约束更紧）.
+
+
+\subsectiontitle{3.2.\quad Muon算法原理}
+Muon的基本思路是沿矩阵的正交化方向更新矩阵。\\
+设更新方向为$G_t$,则SVD分解后有$G_t=U_tS_tV_t^\top$,则更新矩阵为$U_tV_t^\top$,它是与$G_t$最接近的半正交矩阵。
+
+相较于简化Muon，Muon算法引入了动量，在随机性情形会取得更好的效果（见\textbf{4.1 实验1})。
+
+Newton-Schulz方法通过近似正交化避免奇异值分解，降低计算开销，原理如下：\\
+\begin{algorithm}[H]
+\caption{Newton-Schulz}\label{alg:muon}
+\LinesNumbered
+\KwIn{待分解矩阵 $M_t$}
+$X_0=\frac{M_t}{\|M_t\|_F}=U_t\overline{S_t}V_t^\top,\overline{S_t}=\frac{S_t}{\|S_t\|_F},\lambda(\overline{S_t})\in[0,1]$
+
+$X_k=aX_{k-1}+b(X_{k-1}X_{k-1}^\top)X_{k-1}+c(X_{k-1}X_{k-1}^\top)^2X_{k-1}$\\
+$X_1=aX_0+b(X_0X_0^\top)X_0+c(X_0X_0^\top)^2X_0=(aI+bU\overline{S}^2U^\top+cU\overline{S}^4U^\top)U\overline{S}V^\top=U(a\overline{S}+b\overline{S}^3+c\overline{S}^5)V^\top$
+
+令$\varphi(x)=ax+bx^3+cx^5$
+
+return $O_t=X_k=U_t\varphi^k(\overline{S_t})V_t^\top$,其中设 $x\in[\epsilon,1],\varphi^5(x)\in[0.65,1.25]$
+\end{algorithm}
+通过五次多项式方程矩阵乘法近似奇异值分解矩阵对角化，加快Muon算法速度。\\\\
+
+\subsectiontitle{3.3.\quad 非凸情形下的收敛性分析}
+\subsubsectiontitle{3.3.1. \quad F-范数Lipschitz连续}
+\noindent{}\textbf{Lemma A.3.} 在\textbf{Algorithm 1}中的$M_t,W_t$，对$t=0,...,T-1$,设$C_0=\nabla f(W_0),C_t=\beta C_{t-1}+(1-\beta)\nabla f(W_t)=(1-\beta)\sum_{i=1}^t\beta^{t-i}\nabla f(W_i)+\beta^t\nabla f(W_0),$则有
+\begin{equation}\label{}
+    \mathbb{E}[\|C_t-\nabla f(W_t)\|_F^2]\le \sqrt{\frac{1-\beta}{1+\beta}}\cdot \frac{\sigma}{\sqrt{B}}+\beta^t\frac{\sigma}{\sqrt{B}}
+\end{equation}
+
+证：$$
+\begin{aligned}
+    \mathbb{E}[\|G_t-\nabla f(W_t)\|_F^2]&=\mathbb{E}[\|\frac 1 B \sum_{i=1}^B \nabla f(W_t;\xi_{t,i})-\nabla f(W_t)\|_F^2]\\&=\frac{1}{B^2}\sum_{i=1}^B\mathbb{E}[\|\nabla f(W_t;\xi_i)-\nabla f(W_t)\|_F^2]
+\end{aligned}
+$$
+由\textbf{Assumption 3.3.}$$\mathbb{E}[\|\nabla f(W;\xi)-\nabla f(W)\|_F^2]\le\sigma^2$$
+\begin{equation}\label{}
+    \Rightarrow\mathbb{E}[\|G_t-\nabla f(W_t)\|_F^2]\le \frac{\sigma^2}{B}
+\end{equation}
+由Cauchy-Schwartz不等式：
+\begin{equation}
+    \mathbb{E}[\|G_t-\nabla f(W_t)\|_F]\le\sqrt{\mathbb{E}[\|G_t-\nabla f(W_t)\|_F^2]}\le\frac{\sigma}{\sqrt{B}}
+\end{equation}
+$M_0=G_0,M_t=\beta M_{t-1}+(1-\beta)G_t=(1-\beta)\sum_{i=1}^t\beta^{t-i}G_i+\beta^t G_0:$
+$$
+\begin{aligned}
+    \mathbb{E}[\|C_t-M_t\|_F]&\le (1-\beta)\mathbb{E}[\|\sum_{i=1}^t\beta^{t-i}(G_i-\nabla f(W_i))\|_F]+\beta^t\mathbb{E}[\|G_0-\nabla f(W_0)\|_F]\\
+    &\stackrel{C-S,(8)}{\le}\sqrt{(1-\beta)^2\mathbb{E}[\|\sum_{i=1}^t\beta^{t-i}(G_i-\nabla f(W_i))\|_F^2]}+\beta^t\frac{\sigma}{\sqrt{B}}\\
+    &\stackrel{(7)}{\le}\sqrt{(1-\beta)^2\sum_{i=1}^t\beta^{t-i}\frac{\sigma^2}{B}}+\beta^t\frac{\sigma}{\sqrt{B}}\\
+    &\le \sqrt{\frac{1-\beta}{1+\beta}}\frac{\sigma}{\sqrt{B}}+\beta^t\frac{\sigma}{\sqrt{B}}(\because \sum_{i=0}^{t-1}\beta^i-\frac{1}{1+\beta}\ge0,\beta\in(0,1))
+\end{aligned}
+$$
+证毕.\\
+\textbf{Theorem 4.1.} 在\textbf{Assumption 3.1, 3.3.}下，对\textbf{Algorithm 1}应用$\eta_t=\eta$，有：
+$$
+\frac 1 T\sum_{t=0}^{T-1}\mathbb{E}[\|\nabla f(W_t)\|_*]\le\frac{\mathbb{E}[f(W_0)-f(W_T)]}{T\eta}+\frac{Lr\eta}{2}+\frac{2\sigma\sqrt{r(1-\beta)}}{\sqrt{B(1+\beta)}}+\frac{2\beta\sigma\sqrt{r}}{(1-\beta)T\sqrt{B}}+\frac{2r\eta\beta L}{1-\beta}
+$$
+
+证：由Taylor展开，
+\begin{equation}
+    f(W_{t+1})=f(W_t-\eta_tU_tV_t^\top)\ge f(W_t)-<\nabla f(W_t),\eta_tU_tV_t^\top>+\frac 1 2<\nabla^2f(W_t),(\eta_tU_tV_t^\top)^2>
+\end{equation}
+由\textbf{Assumption 3.1.} 
+\begin{equation}
+    \|\nabla f(W)-\nabla f(W')\|_F\le L\|W-W'\|_F,\|\nabla^2f(W)\|_F\le L
+\end{equation}
+考虑$\|W_{t+1}-W_t\|_F=\eta\|U_tV_t^\top\|_F$:
+$$
+\begin{aligned}
+\because &\|U_t\|_{op}=\sigma_{max}(U_t)=\sqrt{\lambda_{max}(U_t^\top U_t)}=\sqrt{\lambda_{max}(I)}=1\\
+\therefore &\|U_tV_t^\top\|_{op}\le \|U_t\|_{op}\cdot\|V_t^\top\|_{op},\|U_t\|_{op}=\|V_t^\top\|_{op}=1\\
+\end{aligned}
+$$
+\begin{equation}
+    \therefore \|U_tV_t^\top\|_F^2=\sum_{i=1}^r\sigma_i^2\le r
+\end{equation}
+于是：
+$$
+\begin{aligned}
+    (*)=\mathbb{E}[f(W_t)-f(W_{t+1})]&\stackrel{(9),(10)}{\ge}\mathbb{E}[\eta <\nabla f(W_t),U_tV_t^\top>-\frac L 2 \eta^2\|U_tV_t^\top\|_F^2] \\
+    &\stackrel{(11)}{\ge}\mathbb{E}[\eta<M_t,U_tV_t^\top>-\frac{rL}{2}\eta^2-\eta<\nabla f(W_t)-M_t,U_tV_t^\top>]\\
+    &\stackrel{C-S}{\ge}\mathbb{E}[\eta<M_t,U_tV_t^\top>-\frac{rL}{2}\eta^2-\eta\|\nabla f(W_t)-M_t\|_F\|U_tV_t^\top\|_F]
+\end{aligned}
+$$
+由$<M_t,U_tV_t^\top>=tr(M_t^\top U_tV_t^\top)=tr((U_tS_tV_t^\top)^\top U_tV_t^\top)=tr(V_tS_tU_t^\top U_tV_t^\top)=tr(V_tS_tV_t^\top)=tr(S_t)=\sum_{i=1}^r\sigma_i^{(t)}=\|M_t\|_*$,
+$$
+(*)\stackrel{(11)}{\ge} \mathbb{E}[\eta\|M_t\|_*-\frac{rL}{2}\eta^2-\eta\sqrt{r}\|\nabla f(W_t)-M_t\|_F]
+$$
+由三角不等式，$\|M_t\|_*\ge\|\nabla f(W_t)\|_*-\|\nabla f(W_t)-M_t\|_*$
+$$
+\begin{aligned}
+    (*)\ge \mathbb{E}[\eta\|\nabla f(W_t)\|_*-\frac{rL}{2}\eta^2-(\eta\sqrt{r}+1)\|\nabla f(W_t)-M_t\|_F]
+\end{aligned}
+$$
+\begin{equation}
+    \mathbb{E}[f(W_t)-f(W_{t+1})]\ge \mathbb{E}[\eta\|\nabla f(W_t)\|_*-\frac{rL}{2}\eta^2-2\eta\sqrt{r}\|\nabla f(W_t)-M_t\|_F]
+\end{equation}
+由\textbf{Lemma A.3.} $\mathbb{E}[\|C_t-M_t\|_F]\le\sqrt{\frac{1-\beta}{1+\beta}}\frac{\sigma}{\sqrt{B}}+\beta^t\frac{\sigma}{\sqrt{B}}$:
+$$
+\begin{aligned}
+    \mathbb{E}[\|\nabla f(W_t)-C_t\|_F]&=\mathbb{E}[\|\nabla f(W_t)-(\beta C_{t-1}+(1-\beta)\nabla f(W_t))\|_F]\\
+    &=\mathbb{E}[\beta \|\nabla f(W_t)-C_{t-1}\|_F]\\
+    &\le \mathbb{E}[\beta\|\nabla f(W_{t-1})-C_{t-1}\|_F+\beta\|\nabla f(W_{t-1})-\nabla f(W_t)\|_F]\\
+    &\stackrel{(10)}{\le} \mathbb{E}[\beta\|\nabla f(W_{t-1})-C_{t-1}\|_F+\beta L\|W_{t-1}-W_t\|_F]\\
+    &= \mathbb{E}[\beta\|\nabla f(W_{t-1})-C_{t-1}\|_F+\beta L\eta\|U_{t-1}V_{t-1}^\top\|_F]\\
+    &\stackrel{(11)}{\le} \mathbb{E}[\beta\|\nabla f(W_{t-1})-C_{t-1}\|_F+\beta L\eta\sqrt{r}]\\
+    &\le \beta^t\|\nabla f(W_0)-C_0\|_F(=0)+\sum_{i=1}^t\beta^i L\eta\sqrt{r}\le \frac{\sqrt{r}\beta L\eta}{1-\beta}
+\end{aligned}
+$$
+$$
+\therefore \mathbb{E}[\|\nabla f(W_t)-M_t\|_F]\le\mathbb{E}[\|C_t-M_t\|_F+\|\nabla f(W_t)-C_t\|_F]\le\sqrt{\frac{1-\beta}{1+\beta}}\frac{\sigma}{\sqrt{B}}+\beta^t\frac{\sigma}{\sqrt{B}}+\frac{\sqrt{r}\beta L\eta}{1-\beta}
+$$
+代入(12),有：
+$$
+\mathbb{E}[f(W_t)-f(W_{t+1})]\ge \mathbb{E}[\eta\|\nabla f(W_t)\|_*-\frac{rL}{2}\eta^2-2\eta\sqrt{\frac{1-\beta}{1+\beta}}\frac{\sigma\sqrt{r}}{\sqrt{B}}-2\eta\beta^t\frac{\sigma\sqrt{r}}{\sqrt{B}}-\frac{2r\eta^2\beta L}{1-\beta}
+$$
+对$\mathbb{E}[\|\nabla f(W_t)\|_*]$关于$t=0,...,T-1$求和：
+\begin{equation}
+    \frac 1 T\sum_{t=0}^{T-1}\mathbb{E}[\|\nabla f(W_t)\|_*]\le\frac{\mathbb{E}[f(W_0)-f(W_T)]}{T\eta}+\frac{Lr\eta}{2}+\frac{2\sigma\sqrt{r(1-\beta)}}{\sqrt{B(1+\beta)}}+\frac{2\beta\sigma\sqrt{r}}{(1-\beta)T\sqrt{B}}+\frac{2r\eta\beta L}{1-\beta}
+\end{equation}
+证毕.\\
+此时取$\Delta = f(W_0)-f^*,\eta=\sqrt{\frac{(1-\beta)\Delta}{rTL}}$,
+$$
+\frac 1 T\sum_{t=0}^{T-1}\mathbb{E}[\|\nabla f(W_t)\|_*]\le\frac{\Delta}{T\eta}+\frac{Lr\eta}{2}+\frac{2\sigma\sqrt{r(1-\beta)}}{\sqrt{B(1+\beta)}}+\frac{2\beta\sigma\sqrt{r}}{(1-\beta)T\sqrt{B}}+\frac{2r\eta\beta L}{1-\beta}
+$$
+当$B=1,1-\beta=min(\frac{\sqrt{L\Delta}}{\sigma\sqrt{T}},1),$
+$$
+\frac 1 T\sum_{t=0}^{T-1}\mathbb{E}[\|\nabla f(W_t)\|_*]\le O(1)(\sqrt[4]{\frac{r^2L\Delta\sigma^2}{T}}+\sqrt{\frac{rL\Delta}{T}}+\frac{\sqrt{r}\sigma^2}{\sqrt{L\Delta T}})
+$$
+从而$f$的$\epsilon-nuclear$驻点:$O(r^2L\sigma^2\Delta\epsilon^{-4}).$\\
+特别地，当$\beta=0$时，需要$B=O(\epsilon^{-2})$才能达到足够小的方差，此时引入动量可以缩小批次大小，在随机性场景下取得更好的效果。
+
+下面考虑确定性场景：\\
+\textbf{Corollary 4.2.} 在\textbf{Assumption 3.1.}下，对\textbf{Algorithm 1}应用$G_t=\nabla f(W_t)(B=1,\sigma=0),\eta_t=\eta$，有：
+$$
+\frac 1 T \sum_{t=0}^{T-1}\|\nabla f(W_t)\|_*\le\frac{f(W_0)-f(W_T)}{T\eta}+\frac{Lr\eta}{2}+\frac{2r\eta\beta L}{1-\beta}
+$$
+
+证：将$\sigma=0$代入(13)即可。\\
+此时取$\Delta=f(W_0)-f^*,\eta=\sqrt{\frac{\Delta}{rTL}},\beta=O(1)$,
+$$
+\frac 1 T \sum_{t=0}^{T-1}\|\nabla f(W_t)\|_*\le O(\frac{rL\Delta}{T})
+$$
+从而$f$的$\epsilon-nuclear$驻点:$O(rL\Delta\epsilon^{-2}).$
+
+实验证明：在F-范数条件下（\textbf{Assumption 3.1.}），Muon与GD表现相差不大；在随机场景下引入动量可以减少批次大小，具体见\textbf{4.1 实验1}。
+
+\subsubsectiontitle{3.3.2. \quad 谱范数Lipschitz连续}
+\noindent{}\textbf{Theorem 4.3.} 在\textbf{Assumption 3.2,3.3.}下,对\textbf{Algorithm 1}应用$\eta_t=\eta$,有：
+$$
+\frac 1 T\sum_{t=0}^{T-1}\mathbb{E}[\|\nabla f(W_t)\|_*]\le\frac{\mathbb{E}[f(W_0)-f(W_T)]}{T\eta}+\frac{L_*\eta}{2}+\frac{2\sigma\sqrt{r(1-\beta)}}{\sqrt{B(1+\beta)}}+\frac{2\beta\sigma\sqrt{r}}{(1-\beta)T\sqrt{B}}+\frac{2\eta\beta L_*}{1-\beta}
+$$
+
+证：将\textbf{Theorem 4.1.}中的$f$替换为$L_*$谱范数Lipschitz连续，替换所有F-范数为谱范数即可。\\
+注意$\|U_tV_t^\top\|_{op}^2\le 1$(not $r$),$\mathbb{E}[\|C_t-M_t\|_*]\le\sqrt{r}\mathbb{E}[\|G_t-M_t\|_F]$.\\
+此时取$\Delta = f(W_0)-f^*,B=1,\eta=\sqrt{\frac{(1-\beta)\Delta}{TL_*}},1-\beta=min(\frac{\sqrt{L_*\Delta}}{\sigma\sqrt{rT}},1),$
+$$
+\frac 1 T\sum_{t=0}^{T-1}\mathbb{E}[\|\nabla f(W_t)\|_*]\le O(\sqrt[4]{\frac{rL_*\Delta\sigma^2}{T}}+\sqrt{\frac{L_*\Delta}{T}}+\frac{r\sigma^2}{\sqrt{L_*\Delta T}})
+$$
+从而$f$的$\epsilon-nuclear$驻点:$O(rL_*\sigma^2\Delta\epsilon^{-4}).$\\
+\noindent{}\textbf{Corollary 4.4.} 在\textbf{Assumption 3.2.}下，对\textbf{Algorithm 1}应用$G_t=\nabla f(W_t)(B=1,\sigma=0),\eta_t=\eta$，有：
+$$
+\frac 1 T \sum_{t=0}^{T-1}\|\nabla f(W_t)\|_*\le\frac{f(W_0)-f(W_T)}{T\eta}+\frac{L_*\eta}{2}+\frac{2\eta\beta L_*}{1-\beta}
+$$
+此时取$\Delta=f(W_0)-f^*,\eta=\sqrt{\frac{\Delta}{TL_*}},\beta=O(1)$,
+$$
+\frac 1 T \sum_{t=0}^{T-1}\|\nabla f(W_t)\|_*\le O(\frac{L_*\Delta}{T})
+$$
+从而$f$的$\epsilon-nuclear$驻点:$O(L_*\Delta\epsilon^{-2}).$\\
+下面考虑神经网络训练过程中$L$与$L_*$的区别。
+
+\subsubsectiontitle{3.3.3. \quad $\Lambda$-范数Lipschitz连续}
+\noindent{}\textbf{Assumption 4.5.}（$\Lambda$-范数Lipschitz连续）.函数$f:\mathbb{R}^{m\times n}\rightarrow\mathbb{R}$是$1-\Lambda$-范数Lipschitz连续的，如果对于$\forall W,W'\in\mathbb{R}^{m\times n}$
+\begin{equation}\label{2}
+    \|\nabla f(W)-\nabla f(W')\|_{\Lambda^{-1}}\le \|W-W'\|_{\Lambda}.
+\end{equation}
+其中$\Lambda\in\mathbb{R}^{n\times n}$是正定矩阵.
+上述假设在Hessian矩阵中有等价描述：\\
+\textbf{Equivalent assumption of 4.5.}
+\begin{equation}
+    -I_m\otimes \Lambda = -\begin{bmatrix}\Lambda &&&\\&\Lambda &&\\&&...&\\&&&\Lambda\end{bmatrix}\preceq\nabla^2f_v(w)\preceq\begin{bmatrix}\Lambda &&&\\&\Lambda &&\\&&...&\\&&&\Lambda\end{bmatrix}=I_m\otimes \Lambda\in\mathbb{R}^{mn\times mn}
+\end{equation}
+\textbf{Lemma A.1.} 对正定对称矩阵$\Lambda\in\mathbb{R}^{n\times n}$和$A\in\mathbb{R}^{m\times n}$,
+\begin{equation}
+    \|A\|_*\le\sqrt{\|\Lambda\|_*}\|A\|_{\Lambda^{-1}}
+\end{equation}
+
+证明见ASGO,An et al.[2025],\textbf{Lemma 8.}\\
+\textbf{Lemma A.2.} 对正定对称矩阵$\Lambda\in\mathbb{R}^{n\times n}$和$A\in\mathbb{R}^{m\times n}$,
+\begin{equation}
+    \|A\|_F\le\sqrt{\|\Lambda\|_{op}}\|A\|_{\Lambda^{-1}}
+\end{equation}
+\begin{equation}
+    \|A\|_{\Lambda}\le\sqrt{\|\Lambda\|_{op}}\|A\|_{F}
+\end{equation}
+\begin{equation}
+    \|A\|_{\Lambda}\le\sqrt{\|\Lambda\|_*}\|A\|_{op}
+\end{equation}
+
+证：$\Lambda=U\Sigma U^\top$,其中$U$是正定矩阵，$\Sigma=diag(\sigma_1,...,\sigma_n),\sigma_1\ge...\ge\sigma_n.$\\
+设$AU=B=(b_1\ b_2\ ...\ b_n),$则$\|A\|_{\Lambda}^2=tr(A\Lambda A^\top)=tr(AU\Sigma U^\top A^\top)=tr(\Sigma B^\top B)=\sum_{i=1}^n\sigma_i\|b_i\|^2_2$.
+$$
+\begin{aligned}
+    \because &\|A\|_F^2=\sum_{i=1}^n\|b_i\|_2^2\\
+    \therefore &\|A\|_{\Lambda}\le\sqrt{\sigma_1}\|A\|_F^2=\sqrt{\|\Lambda\|_{op}}\|A\|_F,\|A\|_{\Lambda}\ge\sqrt{\sigma_n}\|A\|_F\\
+    \because &\sigma_n^{-1}=\|A^{-1}\|_{op}\\
+    \therefore &\|A\|_F\le \sqrt{\sigma_n^{-1}}\|A\|_{\Lambda}=\|\Lambda^{-1}\|_{op}\|A\|_{\Lambda}
+\end{aligned}
+$$
+令$\Lambda'=\Lambda^{-1},\|A\|_F\le\|\Lambda'\|_{op}\|A\|_{\Lambda'^{-1}}\Rightarrow\|A\|_F\le\|\Lambda\|_{op}\|A\|_{\Lambda^{-1}}$\\
+$\|A\|_{\Lambda}=\sqrt{tr(A\Lambda A^\top)}=\sqrt{tr(A^\top A\Lambda)}\le\sqrt{\|A^\top A\|_{op}\|\Lambda\|_*}=\sqrt{\|\Lambda\|_*}\|A\|_{op}.$\\
+\textbf{Lemma 4.6.} 如果$f:\mathbb{R}^{m\times n}\rightarrow \mathbb{R}$是$1-\Lambda$-范数Lipschitz连续，其中$\Lambda\in\mathbb{R}^{n\times n}$是正定矩阵，则$f$也是$\|\Lambda\|_{op}$ F-范数Lipschitz连续，$\|\Lambda\|_*$谱范数Lipschitz连续。
+
+证：$f$是$1-\Lambda$-范数Lipschitz连续，则$\forall W,W'\in\mathbb{R}^{m\times n}$,
+$$
+\begin{aligned}
+    \|\nabla f(W)-\nabla f(W')\|_F&\stackrel{(17)}{\le}\sqrt{\|\Lambda\|_{op}}\|\nabla f(W)-\nabla f(W')\|_{\Lambda^{-1}}\\
+    &\stackrel{Assumption\ 4.5}{\le}\sqrt{\|\Lambda\|_{op}}\|W-W'\|_{\Lambda}\\
+    &\stackrel{(18)}{\le}\|\Lambda\|_{op}\|W-W'\|_F\\
+\end{aligned}
+$$
+从而$f$是$\|\Lambda\|_{op}$ F-范数Lipschitz连续。
+$$
+\begin{aligned}
+    \|\nabla f(W)-\nabla f(W')\|_*&\stackrel{(16)}{\le}\sqrt{\|\Lambda\|_*}\|\nabla f(W)-\nabla f(W')\|_{\Lambda^{-1}}\\
+    &\stackrel{(14)}{\le}\sqrt{\|\Lambda\|_*}\|W-W'\|_{\Lambda}\\
+    &\stackrel{(19)}{\le}\|\Lambda\|_*\|W-W'\|_{op}\\
+\end{aligned}
+$$
+从而$f$是$\|\Lambda\|_*$谱范数Lipschitz连续。
+证毕。
+
+若$\nabla^2f$满足\textbf{Assumption 4.5},且有$\Lambda$满足$\|\Lambda\|_{op}\approx\|\Lambda\|_*\le r\|\Lambda\|_{op}$(低有效秩矩阵,秩数量很多但只有一个主导秩),则此时Muon表现优于GD:
+\begin{table}[htbp]
+\centering
+\caption{$\Lambda$-范数 Lipschitz连续条件Muon与GD算法理论比较}\label{tab:comparison}
+\begin{tabular}{lccc}
+    \toprule
+    \textbf{} & stochastic & deterministic \\
+    \midrule
+    \textbf{GD} & $O(r^2\|\Lambda\|_{op}\sigma^2\Delta\epsilon^{-4})$ & $O(r\|\Lambda\|_{op}\Delta\epsilon^{-2})$  \\
+    \addlinespace
+    \textbf{Muon} & $O(r\|\Lambda\|_*\sigma^2\Delta\epsilon^{-4})$ & $O(\|\Lambda\|_*\Delta\epsilon^{-2})$ \\
+    \bottomrule
+\end{tabular}
+\end{table}
+\\
+
+\subsubsectiontitle{3.3.4. \quad 非光滑条件}
+\noindent{}\textbf{Assumption 4.7.} 假设$\nabla^3f$有界，即$\forall W\in\mathbb{R}^{m\times n}$
+\begin{equation}
+    \|\nabla^3f_v(w)\|_{op}\le s
+\end{equation}
+\textbf{Theorem 4.8.} 在\textbf{Assumption 4.7.}下，对\textbf{Algorithm 2}应用$\eta_t=\eta$，有：
+$$
+\frac 1 T \sum_{t=0}^{T-1}\|\nabla f(W_t)\|_*\le\frac{f(W_0)-f(W_T)}{T\eta}+\frac{\eta J}{2}+\frac{s\eta^2 r^{3/2}}{6}
+$$
+其中$J=\frac 1 T\sum_{t=0}^{T-1}J_t,J_t=vec(U_tV_t^\top)^\top H_tvec(U_tV_t^\top),H_t=\nabla_2f_v(vec(W_t)).$
+
+证：由Taylor展开，
+$$
+\begin{aligned}
+    f(W_{t+1})-f(W_t)&=<\nabla f(W_t),W_{t+1}-W_t> + \frac 1 2vec(W_{t+1}-W_t)^\top\nabla_2f_v(vec(W_t))vec(W_{t+1}-W_t)\\&+\frac 1 6\sum_{i,j,k=1}^d[\nabla^3f_v(\theta)]_{ijk}vec(W_{t+1}-W_t)_ivec(W_{t+1}-W_t)_jvec(W_{t+1}-W_t)_k\\
+    &\stackrel{(20)}{\le}-\eta<\nabla f(W_t),U_tV_t^\top>+\frac{\eta^2J_t}{2}+\frac{s\eta^3\|vec(U_tV_t^\top)\|^3_F}{6}\\
+    &\stackrel{(11)}{\le}-\eta\|\nabla f(W_t)\|_*+\frac{\eta^2J_t}{2}+\frac{s\eta^3r^{3/2}}{6}
+\end{aligned}
+$$
+令$J=\frac 1 T\sum_{t=0}^{T-1}J_t$,对$t=0,...,T-1$求和即得证。
+此时取$\Delta=f(W_0)-f^*,J>0(usually),\eta=\sqrt{\frac{2\Delta}{JT}},$
+$$
+\frac 1 T \sum_{t=0}^{T-1}\|\nabla f(W_t)\|_*\le\sqrt{\frac{2J\Delta}{T}}+\frac{sr^{3/2}\Delta}{3JT}
+$$
+从而$f$的$\epsilon-nuclear$驻点：$O(J\Delta\epsilon^{-2})$.\\
+$J\le 0$时为$O(s^{1/2}r^{3/4}\Delta\epsilon^{-3/2})$好于$J>0$.\\
+下证$O(J\Delta\epsilon^{-2})$这一结果好于GD方法的$O(rL\Delta\epsilon^{-2})$
+
+证：
+$$
+\begin{aligned}
+    A_t=(U_t^\top\otimes V_t^\top)H_t(U_t\otimes V_t),H_t&=P_t\otimes Q_t\Rightarrow A_t=(U_t^\top P_tU_t^\top)\otimes(V_t^\top Q_tV_t)\\
+    J_t=<U_t^\top P_tU_t,V_t^\top Q_tV_t>&\le \|U_t^\top P_tU_t\|_{op}\cdot \|V_t^\top Q_tV_t\|_*\le\|P_t\|_{op}\|Q_t\|_*\\
+    L\ge \max_t L_t,L_t&\stackrel{\Delta}{=}\|H_t\|_{op}=\max_t\|P_t\|_{op}\|Q_t\|_{op}.
+\end{aligned}
+$$
+若$Q_t$（或$P_t$）是低秩矩阵，$\|Q_t\|_{op}\approx\|Q_t\|\ll r\|Q_t\|_{op}.$
+$$
+\because J=\frac 1 T \sum_{t=0}^{T-1}J_t\le\frac 1 T\sum_t\|P_t\|_{op}\|Q_t\|_*\ll r\max_tL_t\le rL
+$$
+$$
+\therefore O(J\Delta\epsilon^{-2})\ll  O(rL\Delta\epsilon^{-2})
+$$
+进而有Muon表现优于GD的条件：
+\begin{equation}
+    \frac{J_t}{L_t}\le\frac{\|\nabla f(W_t)\|_*^2}{\|\nabla f(W_t)\|_F^2}.
+\end{equation}
+
+\subsectiontitle{3.4.\quad star convex情形下的收敛性分析}
+\noindent{}\textbf{Assumption 4.9.}(Star convex). 对$\forall W\in\mathbb{R}^{m\times n}$,假设
+\begin{equation}
+    <\nabla f(W),W-W^*>\ge f(W)-f^*,W^*\in argmin_Wf(W)
+\end{equation}
+这一条件弱于凸函数但在神经网络中时常发生。\\
+\textbf{Assumption 4.10.} 对\textbf{Algorithm 2}中的$W_t,t=0,...,T$,假设
+\begin{equation}
+    \|W_t-W^*\|_{op}\le D_{op}.
+\end{equation}
+\textbf{Theorem 4.11.} 在\textbf{Assumption 4.9,3.2,4.10.}下，对\textbf{Algorithm 2}应用$\eta_t=\eta$，有：
+$$
+f(W_T)-f^*\le(1-\frac{\eta}{D_{op}}^T(f(W_0)-f^*)+\frac{L_*D_{op}\eta}{2}.
+$$
+
+证：
+$$
+f(W_{t+1})\stackrel{(3)}{\le}f(W_t)+<\nabla f(W_t),W_{t+1}-W_t>+\frac{L_*}{2}\|W_{t+1}-W_t\|_{op}^2=f(W_t)-\eta_t\|\nabla f(W_t)\|_*+\frac{L_*\eta^2_t}{2}
+$$$$
+\begin{aligned}
+    f(W_t)&\stackrel{(22)}{\le}f^*+<\nabla f(W_t),W_t-W^*>\\
+    &\stackrel{C-S}{\le}f^*+\|\nabla f(W_t)\|_*\|W_t-W^*\|_{op}\\
+    &\stackrel{(23)}{\le}f^*+\|\nabla f(W_t)\|_* D_{op}\\
+    \Rightarrow& -\|\nabla f(W_t)\|_*\le \frac{f(W_t)-f^*}{D_{op}}
+\end{aligned}
+$$
+在$\eta_t=\eta$下，
+$$
+f(W_{t+1})-f^*\le (1-\frac{n}{D_{op}})(f(W_t)-f^*)+\frac{\eta^2L_*}{2}
+$$
+从$t=0,...,T$求和：
+$$
+\begin{aligned}
+    f(W_T)-f^*&\le (1-\frac{\eta}{D_{op}})^T(f(W_0)-f^*)+\sum_{t=0}^{T-1} (1-\frac{\eta}{D_{op}})^{T-1-t}\frac{\eta^2L_*}{2}\\
+    &\le (1-\frac{\eta}{D_{op}})^T(f(W_0)-f^*)+\frac{\eta L_*D_{op}}{2}
+\end{aligned}
+$$
+此时令$\Delta=f(W_0)-f^*,\eta=O(\frac{\epsilon}{L_*D_{op}}),f(W_T)-f^*\le \epsilon$的收敛复杂度为$O(L_*D_{op}^2\epsilon^{-1}\log\frac{\Delta}{\epsilon})$\\
+\textbf{Corollary 1.} 如果学习率是可变的，即$\eta_t=\frac{\|\nabla f(W_t)\|_*}{L_*}$,
+$$
+f(W_t)-f^*\le \frac{2L_*(f(W_0)-f^*)D_{op}^2}{2L_*D_{op}^2+t(f(W_0)-f^*)}
+$$
+此时$f(W_T)-f^*\le \epsilon$的收敛复杂度为$O(L_*D_{op}^2\epsilon^{-1})$.\\
+\textbf{Corollary 2.} 在\textbf{Assumption 4.9,4.7,4.10.}下，对\textbf{Algorithm 2}应用$\eta_t=\eta$,
+$$
+f(W_T)-f^*\le (1-\frac{\eta}{D_{op}})^T(f(W_0)-f^*)+\sum_{t=0}^{T-1}(1-\frac{\eta}{D_{op}})^{T-1-t}\frac{\eta^2J_t}{2}+\frac{s\eta^2D_{op}r^{3/2}}{6}
+$$
+证明与\textbf{Theorem 4.8.}类似。
+
+对GD，$f(W_T)-f^*\le\epsilon$的收敛复杂度为$O(LD_F^2\epsilon^{-1})$,其中$D_F=\|W_0-W^*\|_F,L$是F-范数Lipschitz常量，$L\approx\|\nabla^2 f(W)\|_{op}=\|\Lambda\|_{op}$.\\
+下面比较$LD_F^2$与$L_*D_{op}^2$:
+
+若$f$满足\textbf{Assumption 4.5.},$\|\Lambda\|_{op}\approx\|\Lambda\|_*\ll r\|\Lambda\|_{op}$.\\
+$L_*D_{op}^2\le\|\Lambda\|_*D_{op}^2\ll r\|\Lambda\|_{op}D_{op}^2$\\
+$\because \|W_t-W^*\|_{op}\propto \frac 1 t$(usually),$\therefore $假设$D_{op}=|W_0-W^*\|_{op}$.\\
+从预训练和微调任务的证据表明，$W_0-W^*$通常是高秩，此处同样假设，则
+$$
+\begin{aligned}
+    r\|W_0-W^*\|_{op}^2\approx\|W_0-W^*\|_F^2\\
+    L_*D_{op}\ll r\|\Lambda\|_{op}D_{op}^2\approx\|\Lambda\|_{op}D_F^2\approx LD_F^2
+\end{aligned}
+$$
+由此可证，Muon的表现优于GD。
+
+\textbf{4.3. 实验3}证明，在二次函数上，Muon能取得GD两倍以上的效果。
+
+\sectiontitle{4.\quad 论文实验结果}
+\subsectiontitle{4.1.\quad 实验1：确定性与随机性条件下各类优化器的收敛速度对比}
+在CIFAR-10数据集上测试确定性与随机性场景，各优化器收敛速度对比如下:
+\begin{center}
+    \includegraphics[width=1.0\textwidth]{图片3.png}\\[0.5cm]
+\end{center}
+GD和Muon两场景收敛速度对比：
+\begin{table}[htbp]
+\centering
+\caption{F-范数 Lipschitz连续条件下Muon与GD算法理论比较}\label{tab:comparison}
+\begin{tabular}{lccc}
+    \toprule
+    \textbf{} & stochastic & deterministic \\
+    \midrule
+    \textbf{GD} & $O(L\sigma^2\Delta\epsilon^{-4})$ & $O(L\Delta\epsilon^{-2})$  \\
+    \addlinespace
+    \textbf{Muon} & $O(r^2L\sigma^2\Delta\epsilon^{-4})$ & $O(rL\Delta\epsilon^{-2})$ \\
+    \bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\noindent{}实验结论：
+\begin{itemize}
+    \item 在F-范数条件下（\textbf{Assumption 3.1.}），Muon与GD收敛速度近似；
+    \item 不论是否引入动量，收敛速度不变。随机：$O(\epsilon^{-4})$,确定：$O(\epsilon^{-2})$;
+    \item 对于随机场景，引入动量可以显著改善批次大小，无动量时需要$O(\epsilon^{-2})$大批次，引入动量可容忍更小的批次大小。
+\end{itemize}
+
+\subsectiontitle{4.2.\quad 实验2：非凸无Lipschitz连续条件下Muon与GD的收敛速度对比}
+使用3层感知机在MNIST数据集上进行测试，比较(a)loss;(b)$J_t$ and $L_t$;(c)$\|\nabla f(W_t)\|_*^2$ and $\|\nabla f(W_t)\|_F^2$;(d)$\frac{\|\nabla f(W_t)\|_*^2}{J_t}$ and $\frac{\|\nabla f(W_t)\|_F^2}{L_t}$，结果呈现如下：
+\begin{center}
+    \includegraphics[width=1.0\textwidth]{图片4.png}\\[0.5cm]
+\end{center}
+\noindent{}实验结论：
+\begin{itemize}
+    \item 训练早期$J_t<L_t,\|\nabla f(W_t)\|_*^2 > \|\nabla f(W_t)\|_F^2\Rightarrow \frac{\|\nabla f(W_t)\|_*^2}{J_t} > \frac{\|\nabla f(W_t)\|_F^2}{L_t}$满足条件(21),Muon早期收敛远快于GD；
+    \item 训练过程中$J_t$逐渐上升甚至高于$L_t$,但始终$\frac{\|\nabla f(W_t)\|_*^2}{J_t} > \frac{\|\nabla f(W_t)\|_F^2}{L_t}$,Muon收敛速度仍更快。
+\end{itemize}
+
+\newpage
+\subsectiontitle{4.3.\quad 实验3：star convex情形下Muon与GD在二次函数上的对比 }
+在二次函数$f(W)=tr((W-W^*)^\top Q(W-W^*))$下对比Muon与GD,其中$\|Q\|_*=\|Q\|_{op},\nabla^2f=I\otimes Q,W*$是随机选取的，$W_0=0$,实验结果如下：
+\begin{center}
+    \includegraphics[width=1.0\textwidth]{图片5.png}\\[0.5cm]
+\end{center}
+\noindent{}实验结论：
+
+Muon有GD两倍以上的收敛速度：$\frac{LD_F^2}{L_*D_{op}^2}>2.$
+
+\sectiontitle{5.\quad 论文结论}
+本文的结论包括：
+\begin{itemize}
+    \item Muon在非凸和star convex情形下的收敛性分析；
+    \item Muon与GD方法的对比分析，明确了Muon效果更好的情况与条件；\\并以此说明了Muon可以有效利用神经网络训练中低秩Hessian阵的特性。
+    \item 通过实验验证理论结果。
+\end{itemize}
+
+\sectiontitle{6.\quad 论文存在的问题}
+本文存在的一个问题是：
+
+所有实验都只基于小规模的神经网络，没有在大模型上进行测试验证。
+
+\sectiontitle{7.\quad 论文改进方向}
+本文的改进方向包括：
+\begin{itemize}
+    \item 在大规模神经网络研究Hessian阵的结构特点；
+    \item 基于理论分析Hessian阵的结构特点；
+    \item 利用该结构特点设计更好的优化方法。
+\end{itemize}
+\end{document}

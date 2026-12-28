@@ -118,7 +118,14 @@ nav:
       - sp26/mining/index.md
       - 笔记: sp26/mining/note.md
     - 羽毛球（初级）: sp26/badminton/index.md
-    - 人工智能实践: sp26/ai_practice/index.md
+    - 新加坡国立大学计算机学院暑期课程: sp26/nus/index.md
+  - fa26:
+    - fa26/index.md
+    - 计算机网络: 
+      - fa26/net/index.md
+      - 笔记: fa26/net/note.md
+    - 人工智能实践: fa26/ai_practice/index.md
+
   # - research:
   #   - data_target:
   #     - research/data/note.md

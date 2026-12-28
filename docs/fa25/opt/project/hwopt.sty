@@ -1,0 +1,72 @@
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+% Copyright note: This package 0.1 defines how kjwprop should
+% be typeset.
+% Please check for updates.
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\ProvidesPackage{hwopt}[2019/10/10 v.01 A package for opt homework.]
+
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+% Package required.
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\RequirePackage{xeCJK}          % 中文支持核心包
+\RequirePackage{fontspec}       % 字体设置
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{amsthm}
+\RequirePackage{parskip}
+\RequirePackage{graphicx}
+\RequirePackage{amsfonts}
+\RequirePackage[table]{xcolor}
+
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+% 中文字体设置 (选择适合你的系统字体)
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+% Windows 字体设置
+\setCJKmainfont{SimSun}[AutoFakeBold=true]  % 宋体
+\setCJKsansfont{SimHei}                    % 黑体
+\setCJKmonofont{FangSong}                  % 仿宋
+
+% macOS 字体设置 (取消注释以下行并注释掉Windows设置)
+% \setCJKmainfont{STSongti-SC-Regular}[BoldFont=STSongti-SC-Bold]
+% \setCJKsansfont{STHeitiSC-Medium}
+% \setCJKmonofont{STFangsong}
+
+% Linux 字体设置 (如Ubuntu)
+% \setCJKmainfont{Noto Serif CJK SC}
+% \setCJKsansfont{Noto Sans CJK SC}
+% \setCJKmonofont{Noto Sans CJK SC}
+
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+% 页面设置
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\RequirePackage[top=2.5cm, left=3cm, right=3cm, bottom=4.0cm]{geometry}
+
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+% 表格相关设置
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\newcommand{\tablespace}{\\[1.25mm]}
+\newcommand\Tstrut{\rule{0pt}{2.6ex}}
+\newcommand\tstrut{\rule{0pt}{2.0ex}}
+\newcommand\Bstrut{\rule[-0.9ex]{0pt}{0pt}}
+\newcommand{\innerproduct}[2]{\langle #1,~#2\rangle}
+
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+% 定理环境 (中文化)
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\newenvironment{SOLUTION}[1]{\paragraph{习题 \ref{#1} 解答:}}{\hfill$\square$}
+\newenvironment{PROOF}[1]{\paragraph{习题 \ref{#1} 证明:}}{\hfill$\square$}
+
+\theoremstyle{definition}
+\newtheorem{excercise}{习题}
+\newtheorem{problem}{问题}  % 新增中文问题环境
+
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+% 中文标点调整
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\xeCJKsetup{
+    CheckSingle = true,      % 避免单个汉字占一行
+    PunctStyle = quanjiao,   % 全角标点
+    AutoFakeBold = true      % 允许伪粗体
+}
+
+%+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\endinput
